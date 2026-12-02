@@ -25,38 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Abre o Vídeo dentro do site ao clicar em "ASSISTIR"
+    // 2. Abre o YouTube em uma nova aba ao clicar em "ASSISTIR"
     const btnAssistir = document.getElementById('btnAssistir');
-    const modal = document.getElementById('videoModal');
-    const fecharModal = document.getElementById('fecharModal');
-    const youtubePlayer = document.getElementById('youtubePlayer');
 
-    // IMPORTANTE: O YouTube exige o formato "/embed/ID_DO_VIDEO" para funcionar no iframe
-    const videoUrl = "https://youtube.com";
-
-    if (btnAssistir && modal && youtubePlayer) {
+    if (btnAssistir) {
         btnAssistir.addEventListener('click', (e) => {
             e.preventDefault();
-            youtubePlayer.src = videoUrl;
-            modal.style.display = 'flex';
+            window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
         });
     }
-
-    // Fecha o vídeo no botão X e para o som
-    if (fecharModal && modal && youtubePlayer) {
-        fecharModal.addEventListener('click', () => {
-            modal.style.display = 'none';
-            youtubePlayer.src = ""; 
-        });
-    }
-
-    // Fecha o vídeo se clicar fora da tela do player
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-            if (youtubePlayer) youtubePlayer.src = "";
-        }
-    });
 
     // 3. Botão "Minha Lista" interativo
     const btnLista = document.getElementById('btnLista');
