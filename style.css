@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0b0c;
+    color: #ffffff;
+}
+
+/* Cabeçalho */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 4%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent);
+    z-index: 100;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo img, .logo svg {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: block;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.menu a:hover, .menu a.ativo {
+    color: #ffffff;
+}
+
+/* Banner Destaque */
+.banner {
+    position: relative;
+    height: 65vh;
+    min-height: 420px;
+    background: url('https://thumb.wikimedia.org/wikipedia/pt/thumb/3/3b/Deadpool_2016.jpg/250px-Deadpool_2016.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+}
+
+.banner-sombra {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #0b0b0c 25%, rgba(11, 11, 12, 0.6) 70%, #0b0b0c 100%),
+                linear-gradient(to top, #0b0b0c 5%, transparent 50%);
+}
+
+.banner-info {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    margin-top: 40px;
+}
+
+.destaque-tag {
+    background-color: #e50914;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.banner-info h1 {
+    font-size: 46px;
+    margin: 10px 0;
+}
+
+.banner-info p {
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.botoes {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-vermelho, .btn-cinza {
+    padding: 12px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    transition: 0.2s;
+}
+
+.btn-vermelho {
+    background-color: #e50914;
+}
+
+.btn-vermelho:hover {
+    background-color: #b80710;
+}
+
+.btn-cinza {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-cinza:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Seções e Carrossel */
+.secao {
+    padding: 25px 4%;
+}
+
+.secao h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    border-left: 4px solid #e50914;
+    padding-left: 10px;
+}
+
+.carrossel {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+/* Barra de rolagem discreta */
+.carrossel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.carrossel::-webkit-scrollbar-track {
+    background: #161618;
+    border-radius: 10px;
+}
+
+.carrossel::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 10px;
+}
+
+/* Cards de Filmes/Séries */
+.card {
+    min-width: 185px;
+    width: 185px;
+    transition: transform 0.25s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 275px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #1c1c1e;
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.card span {
+    font-size: 12px;
+    color: #999999;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666666;
+    font-size: 13px;
+    margin-top: 30px;
+    border-top: 1px solid #1a1a1a;
+}
+
+
+/* Deixa o cursor como mãozinha nos cards */
+.card {
+    cursor: pointer;
+}
+
+/* Estilo da Janela do Vídeo (Modal) */
+.modal {
+    display: none; /* Começa escondido */
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    background: #111;
+    border-radius: 10px;
+    border: 1px solid #333;
+    box-shadow: 0 0 30px rgba(229, 9, 20, 0.4);
+}
+
+.fechar-modal {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.fechar-modal:hover {
+    color: #e50914;
+}
+
+/* Mantém o vídeo responsivo em formato 16:9 */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
